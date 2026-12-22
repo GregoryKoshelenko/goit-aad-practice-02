@@ -1,0 +1,362 @@
+[
+  {
+    "name": "LangGraph",
+    "run_type": "chain",
+    "duration_ms": 46.7,
+    "error": null,
+    "output": "{\"messages\": [\"content='Сайт показав помилку після оплати PAY-00002. Гроші списано?' additional_kwargs={} response_metadata={} id='lc_87fd52f2-d536-4474-a681-a2089edde8af'\", \"content='' additional_kwargs={} response_metadata={} name='tech' id='lc_run--01a29d48-efb8-762e-81ee-871187b20b6c-0' tool_cal",
+    "children": [
+      {
+        "name": "input_guard",
+        "run_type": "chain",
+        "duration_ms": 1.7,
+        "error": null,
+        "output": "{}",
+        "children": [
+          {
+            "name": "Unnamed",
+            "run_type": "chain",
+            "duration_ms": 0.7,
+            "error": null,
+            "output": "{\"output\": \"triage\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "triage",
+        "run_type": "chain",
+        "duration_ms": 2.4,
+        "error": null,
+        "output": "{\"current_agent\": \"tech\", \"path\": [\"tech\"]}",
+        "children": [
+          {
+            "name": "ScriptedRouter",
+            "run_type": "chain",
+            "duration_ms": 1.0,
+            "error": null,
+            "output": "{\"output\": \"action='tech' reasoning='сценарій'\"}",
+            "children": []
+          },
+          {
+            "name": "node_of",
+            "run_type": "chain",
+            "duration_ms": 0.5,
+            "error": null,
+            "output": "{\"output\": \"tech\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "tech",
+        "run_type": "chain",
+        "duration_ms": 2.9,
+        "error": null,
+        "output": "{\"messages\": [\"content='' additional_kwargs={} response_metadata={} name='tech' id='lc_run--01a29d48-efb8-762e-81ee-871187b20b6c-0' tool_calls=[{'name': 'search_faq', 'args': {'query': 'помилка після оплати'}, 'id': 'call_2eafb550', 'type': 'tool_call'}] invalid_tool_calls=[]\"], \"step_count\": 1, \"re",
+        "children": [
+          {
+            "name": "ScriptedLLM",
+            "run_type": "llm",
+            "duration_ms": 1.1,
+            "error": null,
+            "output": "{\"generations\": [[{\"text\": \"\", \"generation_info\": null, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"\", \"type\": \"ai\", \"id\": \"lc_run--01a29d48-efb8-762e-81ee-871187b20b6c-0\", \"tool_calls\": [{\"name\"",
+            "children": []
+          },
+          {
+            "name": "after_agent",
+            "run_type": "chain",
+            "duration_ms": 0.4,
+            "error": null,
+            "output": "{\"output\": \"tools\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "tools",
+        "run_type": "chain",
+        "duration_ms": 9.5,
+        "error": null,
+        "output": "{\"messages\": [\"content='{\\\"results\\\": [{\\\"topic\\\": \\\"помилка після оплати\\\", \\\"answer\\\": \\\"Не платіть повторно. Оновіть сторінку й перевірте статус платежу: він оновлюється до 15 хвилин.\\\"}, {\\\"topic\\\": \\\"повернення\\\", \\\"answer\\\": \\\"Кошти повертають протягом 14 днів після отримання, якщо збережено у",
+        "children": [
+          {
+            "name": "search_faq",
+            "run_type": "tool",
+            "duration_ms": 7.4,
+            "error": null,
+            "output": "{\"output\": [{\"type\": \"text\", \"text\": \"{\\\"results\\\": [{\\\"topic\\\": \\\"помилка після оплати\\\", \\\"answer\\\": \\\"Не платіть повторно. Оновіть сторінку й перевірте статус платежу: він оновлюється до 15 хвилин.\\\"}, {\\\"topic\\\": \\\"повернення\\\", \\\"answer\\\": \\\"Кошти повертають протягом 14 днів після отримання, як",
+            "children": []
+          },
+          {
+            "name": "node_of",
+            "run_type": "chain",
+            "duration_ms": 0.5,
+            "error": null,
+            "output": "{\"output\": \"tech\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "tech",
+        "run_type": "chain",
+        "duration_ms": 2.8,
+        "error": null,
+        "output": "{\"messages\": [\"content='' additional_kwargs={} response_metadata={} name='tech' id='lc_run--01a29d48-efc6-7102-826f-545d43833f82-0' tool_calls=[{'name': 'transfer_to_billing', 'args': {}, 'id': 'call_753da9b0', 'type': 'tool_call'}] invalid_tool_calls=[]\"], \"step_count\": 2, \"rejected\": \"\"}",
+        "children": [
+          {
+            "name": "ScriptedLLM",
+            "run_type": "llm",
+            "duration_ms": 1.1,
+            "error": null,
+            "output": "{\"generations\": [[{\"text\": \"\", \"generation_info\": null, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"\", \"type\": \"ai\", \"id\": \"lc_run--01a29d48-efc6-7102-826f-545d43833f82-0\", \"tool_calls\": [{\"name\"",
+            "children": []
+          },
+          {
+            "name": "after_agent",
+            "run_type": "chain",
+            "duration_ms": 0.5,
+            "error": null,
+            "output": "{\"output\": \"tools\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "tools",
+        "run_type": "chain",
+        "duration_ms": 1.1,
+        "error": null,
+        "output": "{\"messages\": [\"content='{\\\"handoff\\\": \\\"billing\\\"}' name='transfer_to_billing' id='lc_a3eae9d2-9989-46b4-833f-b4d89687634b' tool_call_id='call_753da9b0'\"], \"current_agent\": \"billing\", \"path\": [\"tech\", \"billing\"]}",
+        "children": [
+          {
+            "name": "node_of",
+            "run_type": "chain",
+            "duration_ms": 0.5,
+            "error": null,
+            "output": "{\"output\": \"billing\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "billing",
+        "run_type": "chain",
+        "duration_ms": 3.7,
+        "error": null,
+        "output": "{\"messages\": [\"content='' additional_kwargs={} response_metadata={} name='billing' id='lc_run--01a29d48-efcc-7336-ae40-31b214418c9b-0' tool_calls=[{'name': 'check_payment', 'args': {'payment_id': 'PAY-00002'}, 'id': 'call_3bf8023b', 'type': 'tool_call'}] invalid_tool_calls=[]\"], \"step_count\": 3, \"re",
+        "children": [
+          {
+            "name": "ScriptedLLM",
+            "run_type": "llm",
+            "duration_ms": 1.6,
+            "error": null,
+            "output": "{\"generations\": [[{\"text\": \"\", \"generation_info\": null, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"\", \"type\": \"ai\", \"id\": \"lc_run--01a29d48-efcc-7336-ae40-31b214418c9b-0\", \"tool_calls\": [{\"name\"",
+            "children": []
+          },
+          {
+            "name": "after_agent",
+            "run_type": "chain",
+            "duration_ms": 0.5,
+            "error": null,
+            "output": "{\"output\": \"tools\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "tools",
+        "run_type": "chain",
+        "duration_ms": 8.0,
+        "error": null,
+        "output": "{\"messages\": [\"content='{\\\"payment_id\\\": \\\"PAY-00002\\\", \\\"order_id\\\": \\\"ORD-67890\\\", \\\"status\\\": \\\"pending\\\", \\\"amount_uah\\\": 890}' name='check_payment' id='lc_e05d6afe-8b19-4045-8c00-b37ba4a0ca6a' tool_call_id='call_3bf8023b'\"]}",
+        "children": [
+          {
+            "name": "check_payment",
+            "run_type": "tool",
+            "duration_ms": 6.4,
+            "error": null,
+            "output": "{\"output\": [{\"type\": \"text\", \"text\": \"{\\\"payment_id\\\": \\\"PAY-00002\\\", \\\"order_id\\\": \\\"ORD-67890\\\", \\\"status\\\": \\\"pending\\\", \\\"amount_uah\\\": 890}\", \"id\": \"lc_baca888e-33e6-4cb0-aa74-6437e70fbe70\"}]}",
+            "children": []
+          },
+          {
+            "name": "node_of",
+            "run_type": "chain",
+            "duration_ms": 0.5,
+            "error": null,
+            "output": "{\"output\": \"billing\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "billing",
+        "run_type": "chain",
+        "duration_ms": 2.6,
+        "error": null,
+        "output": "{\"messages\": [\"content='Платіж PAY-00002 на 890 грн ще обробляється. Не платіть повторно.' additional_kwargs={} response_metadata={} name='billing' id='lc_run--01a29d48-efd9-733c-b5c6-57dff5244923-0' tool_calls=[] invalid_tool_calls=[]\"], \"step_count\": 4, \"rejected\": \"\"}",
+        "children": [
+          {
+            "name": "ScriptedLLM",
+            "run_type": "llm",
+            "duration_ms": 0.9,
+            "error": null,
+            "output": "{\"generations\": [[{\"text\": \"Платіж PAY-00002 на 890 грн ще обробляється. Не платіть повторно.\", \"generation_info\": null, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"Платіж PAY-00002 на 890 грн ще",
+            "children": []
+          },
+          {
+            "name": "after_agent",
+            "run_type": "chain",
+            "duration_ms": 0.5,
+            "error": null,
+            "output": "{\"output\": \"output_guard\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "output_guard",
+        "run_type": "chain",
+        "duration_ms": 0.6,
+        "error": null,
+        "output": "{}",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "LangGraph",
+    "run_type": "chain",
+    "duration_ms": 24.1,
+    "error": null,
+    "output": "{\"messages\": [\"content='Які умови повернення товару?' additional_kwargs={} response_metadata={} id='lc_573fdfb1-c496-4b05-9ad2-15da0fcdd886'\", \"content='' additional_kwargs={} response_metadata={} name='triage' id='lc_run--01a29d48-efef-7699-a040-637351347b12-0' tool_calls=[{'name': 'search_faq', 'a",
+    "children": [
+      {
+        "name": "input_guard",
+        "run_type": "chain",
+        "duration_ms": 1.1,
+        "error": null,
+        "output": "{}",
+        "children": [
+          {
+            "name": "Unnamed",
+            "run_type": "chain",
+            "duration_ms": 0.5,
+            "error": null,
+            "output": "{\"output\": \"triage\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "triage",
+        "run_type": "chain",
+        "duration_ms": 2.6,
+        "error": null,
+        "output": "{\"current_agent\": \"triage\", \"path\": [\"triage\"]}",
+        "children": [
+          {
+            "name": "ScriptedRouter",
+            "run_type": "chain",
+            "duration_ms": 0.8,
+            "error": null,
+            "output": "{\"output\": \"action='triage' reasoning='сценарій'\"}",
+            "children": []
+          },
+          {
+            "name": "node_of",
+            "run_type": "chain",
+            "duration_ms": 0.6,
+            "error": null,
+            "output": "{\"output\": \"triage_agent\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "triage_agent",
+        "run_type": "chain",
+        "duration_ms": 2.5,
+        "error": null,
+        "output": "{\"messages\": [\"content='' additional_kwargs={} response_metadata={} name='triage' id='lc_run--01a29d48-efef-7699-a040-637351347b12-0' tool_calls=[{'name': 'search_faq', 'args': {'query': 'умови повернення'}, 'id': 'call_8f6fd9de', 'type': 'tool_call'}] invalid_tool_calls=[]\"], \"step_count\": 1, \"reje",
+        "children": [
+          {
+            "name": "ScriptedLLM",
+            "run_type": "llm",
+            "duration_ms": 0.9,
+            "error": null,
+            "output": "{\"generations\": [[{\"text\": \"\", \"generation_info\": null, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"\", \"type\": \"ai\", \"id\": \"lc_run--01a29d48-efef-7699-a040-637351347b12-0\", \"tool_calls\": [{\"name\"",
+            "children": []
+          },
+          {
+            "name": "after_agent",
+            "run_type": "chain",
+            "duration_ms": 0.5,
+            "error": null,
+            "output": "{\"output\": \"tools\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "tools",
+        "run_type": "chain",
+        "duration_ms": 8.3,
+        "error": null,
+        "output": "{\"messages\": [\"content='{\\\"results\\\": [{\\\"topic\\\": \\\"повернення\\\", \\\"answer\\\": \\\"Кошти повертають протягом 14 днів після отримання, якщо збережено упаковку. Гроші приходять за 3-5 днів.\\\"}, {\\\"topic\\\": \\\"доставка\\\", \\\"answer\\\": \\\"Доставка триває 1-3 дні. Якщо термін минув, можна дочекатися або оформ",
+        "children": [
+          {
+            "name": "search_faq",
+            "run_type": "tool",
+            "duration_ms": 6.6,
+            "error": null,
+            "output": "{\"output\": [{\"type\": \"text\", \"text\": \"{\\\"results\\\": [{\\\"topic\\\": \\\"повернення\\\", \\\"answer\\\": \\\"Кошти повертають протягом 14 днів після отримання, якщо збережено упаковку. Гроші приходять за 3-5 днів.\\\"}, {\\\"topic\\\": \\\"доставка\\\", \\\"answer\\\": \\\"Доставка триває 1-3 дні. Якщо термін минув, можна дочека",
+            "children": []
+          },
+          {
+            "name": "node_of",
+            "run_type": "chain",
+            "duration_ms": 0.5,
+            "error": null,
+            "output": "{\"output\": \"triage_agent\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "triage_agent",
+        "run_type": "chain",
+        "duration_ms": 2.9,
+        "error": null,
+        "output": "{\"messages\": [\"content='Кошти повертають протягом 14 днів після отримання, якщо збережено упаковку. Гроші приходять за 3-5 днів.' additional_kwargs={} response_metadata={} name='triage' id='lc_run--01a29d48-effc-706a-8c8c-e08623336ab6-0' tool_calls=[] invalid_tool_calls=[]\"], \"step_count\": 2, \"rejec",
+        "children": [
+          {
+            "name": "ScriptedLLM",
+            "run_type": "llm",
+            "duration_ms": 1.0,
+            "error": null,
+            "output": "{\"generations\": [[{\"text\": \"Кошти повертають протягом 14 днів після отримання, якщо збережено упаковку. Гроші приходять за 3-5 днів.\", \"generation_info\": null, \"type\": \"ChatGeneration\", \"message\": {\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain\", \"schema\", \"messages\", \"AIMessage\"], \"kwargs\": {\"co",
+            "children": []
+          },
+          {
+            "name": "after_agent",
+            "run_type": "chain",
+            "duration_ms": 0.8,
+            "error": null,
+            "output": "{\"output\": \"output_guard\"}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "output_guard",
+        "run_type": "chain",
+        "duration_ms": 0.4,
+        "error": null,
+        "output": "{}",
+        "children": []
+      }
+    ]
+  }
+]

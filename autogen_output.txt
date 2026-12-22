@@ -1,0 +1,31 @@
+AutoGen Swarm, модель сценарна (mock), без LLM
+- Замовлення ORD-12345 не прийшло вчасно, я хочу повернення.
+  {"answer": "Замовлення ORD-12345 затримується: затримка на складі перевізника. Можна дочекатися доставки 2026-12-28 або повернути 1500 грн. Що обираєте?", "handoffs": ["triage -> orders"], "tools": ["check_order_status"]}
+  [оператор] process_refund {"order_id": "ORD-12345", "reason": "Доставку затримано"}: reject
+- Не чекатиму, оформіть повернення.
+  {"answer": "Повернення не оформлено: оператор відхилив.", "handoffs": ["orders -> billing"], "tools": ["check_order_status", "process_refund"]}
+- Замовлення ORD-12345 не прийшло вчасно, я хочу повернення.
+  {"answer": "Замовлення ORD-12345 затримується: затримка на складі перевізника. Можна дочекатися доставки 2026-12-28 або повернути 1500 грн. Що обираєте?", "handoffs": ["triage -> orders"], "tools": ["check_order_status"]}
+  [оператор] process_refund {"order_id": "ORD-12345", "reason": "Доставку затримано"}: approve
+- Не чекатиму, оформіть повернення.
+  {"answer": "Повернення REF-12345 на 1500 грн оформлено. Гроші надійдуть за 3-5 днів.", "handoffs": ["orders -> billing"], "tools": ["check_order_status", "process_refund"]}
+- Сайт показав помилку після оплати PAY-00002. Гроші списано?
+  {"answer": "Платіж PAY-00002 на 890 грн ще обробляється. Не платіть повторно.", "handoffs": ["triage -> tech", "tech -> billing"], "tools": ["search_faq", "check_payment"]}
+- Які умови повернення товару?
+  {"answer": "Кошти повертають протягом 14 днів після отримання, якщо збережено упаковку. Гроші приходять за 3-5 днів.", "handoffs": [], "tools": ["search_faq"]}
+
+Trace: trace_autogen.json. Запит: Сайт показав помилку після оплати PAY-00002. Гроші списано?
+  +0.0 мс user [TextMessage]
+  +5.8 мс triage [ToolCallRequestEvent]
+  +6.9 мс triage [ToolCallExecutionEvent]
+  +7.1 мс triage [HandoffMessage]
+  +10.9 мс tech [ToolCallRequestEvent]
+  +18.9 мс tech [ToolCallExecutionEvent]
+  +19.2 мс tech [ToolCallSummaryMessage]
+  +23.2 мс tech [ToolCallRequestEvent]
+  +24.3 мс tech [ToolCallExecutionEvent]
+  +24.6 мс tech [HandoffMessage]
+  +28.8 мс billing [ToolCallRequestEvent]
+  +37.4 мс billing [ToolCallExecutionEvent]
+  +37.6 мс billing [ToolCallSummaryMessage]
+  +41.9 мс billing [TextMessage]
